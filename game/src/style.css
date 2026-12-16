@@ -1,0 +1,79 @@
+/* The Forger's Atelier: dark museum wall, gilt frames, parchment HUD. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #4a3650 0%, transparent 62%),
+    linear-gradient(180deg, #241a2e 0%, #191221 55%, #120d18 100%);
+  color: #f0e2c8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+#app { width: 1280px; max-width: 100vw; margin: 0 auto; padding: 10px 18px 8px; }
+#topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+#game-title { font-size: 34px; font-weight: 800; letter-spacing: 0.4px; color: #f6d878;
+  text-shadow: 0 2px 0 #6d4a10, 0 4px 14px rgba(0,0,0,0.6); }
+#game-subtitle { font-size: 12.5px; letter-spacing: 3.2px; color: #c9b088; margin-top: 1px; }
+#left-counter { display: flex; align-items: baseline; gap: 10px; background: linear-gradient(180deg,#3a2a18,#2a1e10);
+  border: 2px solid #d8a83a; border-radius: 14px; padding: 2px 26px 6px;
+  box-shadow: 0 0 22px rgba(216,168,58,0.35), inset 0 1px 0 rgba(246,216,120,0.5); }
+#left-number { font-size: 56px; font-weight: 900; line-height: 1; color: #ffe9a8; }
+#left-word { font-size: 24px; font-weight: 800; letter-spacing: 4px; color: #f6d878; }
+#stats { display: flex; gap: 12px; }
+.stat { background: rgba(255,240,210,0.07); border: 1px solid rgba(216,168,58,0.45);
+  border-radius: 10px; padding: 4px 16px 6px; text-align: center; min-width: 92px; }
+.stat label { display: block; font-size: 11px; letter-spacing: 2.4px; color: #c9b088; }
+.stat strong { font-size: 27px; color: #fdf3d8; }
+.stat strong.danger { color: #ff7a6a; }
+#subbar { display: flex; align-items: center; gap: 16px; margin: 8px 0 8px; flex-wrap: wrap; }
+#gallery-name { font-size: 19px; font-style: italic; color: #f2e2b8; min-width: 300px; }
+#forgery-wrap { display: flex; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: 1.8px; color: #c9b088; }
+#forgery-meter { width: 150px; height: 13px; border: 1.6px solid #d8a83a; border-radius: 7px; overflow: hidden; background: #241a10; }
+#forgery-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#b8862e,#f6d878); transition: width 0.35s; }
+#forgery-percent { color: #f6d878; font-size: 15px; }
+#timer-wrap { flex: 1; min-width: 130px; height: 13px; border: 1.6px solid rgba(216,168,58,0.6);
+  border-radius: 7px; overflow: hidden; background: #1c1424; }
+#timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg,#3f9a7a,#a8d878); transition: width 0.2s linear; }
+#timer-bar.danger { background: linear-gradient(90deg,#c0392b,#ff8a5e); }
+#controls { display: flex; gap: 7px; }
+button { font-family: inherit; cursor: pointer; background: linear-gradient(180deg,#4a3620,#33240f);
+  color: #f6e2b0; border: 1.6px solid #d8a83a; border-radius: 9px; padding: 6px 13px; font-size: 14.5px; }
+button:hover:not(:disabled) { background: linear-gradient(180deg,#6d4f28,#463216); color: #fff3d0; }
+button:disabled { opacity: 0.45; cursor: default; }
+#panels { display: flex; gap: 16px; justify-content: center; }
+.frame { text-align: center; }
+.frame figcaption { font-size: 15px; font-weight: 800; letter-spacing: 3.4px; color: #f6d878; margin-bottom: 5px; }
+.frame.forgery figcaption { color: #e8a8bc; }
+.frame canvas { display: block; width: 600px; height: 560px; max-width: 47vw; aspect-ratio: 600/560;
+  border: 7px solid #8a6428; outline: 2px solid #d8a83a; outline-offset: 2px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.65), inset 0 0 0 2px #3a2a10; cursor: crosshair; background: #2a1e30; }
+.frame canvas:focus { outline-color: #ffe9a8; }
+#message-bar { display: flex; justify-content: space-between; gap: 18px; margin-top: 9px;
+  font-size: 16.5px; color: #f2e2b8; }
+#keys-help { color: #a89468; font-size: 13.5px; white-space: nowrap; }
+#overlay { position: fixed; inset: 0; background: rgba(14,9,20,0.78);
+  display: flex; align-items: center; justify-content: center; z-index: 10; }
+#overlay[hidden] { display: none; }
+.card { background: linear-gradient(180deg,#322442,#221830); border: 2.4px solid #d8a83a;
+  border-radius: 18px; padding: 22px 30px; max-width: 1120px; width: 94vw; max-height: 94vh; overflow: auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.7); text-align: center; }
+.card h2 { font-size: 34px; color: #f6d878; margin-bottom: 6px; }
+.card p { font-size: 17px; color: #e8d8b8; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+.gallery-card { display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 9px;
+  font-size: 14px; text-align: center; }
+.gallery-card canvas { width: 100%; height: 118px; object-fit: cover; border: 3px solid #8a6428; border-radius: 6px; }
+.gallery-card strong { font-size: 16px; color: #fdf3d8; }
+.gallery-card span { color: #c9b088; font-size: 13px; }
+.gallery-card .stars { color: #f6d878; font-size: 17px; letter-spacing: 3px; }
+.mode-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.mode-row button { font-size: 17px; padding: 11px 22px; line-height: 1.3; }
+.mode-row small { color: #c9b088; font-size: 12.5px; }
+.verdict-card { max-width: 620px; }
+.verdict-seal { display: inline-block; border: 3px solid #d8a83a; color: #f6d878; border-radius: 8px;
+  padding: 3px 18px; letter-spacing: 5px; font-weight: 800; transform: rotate(-2deg); margin-bottom: 12px; }
+.verdict-title { font-style: italic; font-size: 20px; }
+.verdict-stars { font-size: 54px; color: #f6d878; letter-spacing: 10px; text-shadow: 0 3px 12px rgba(216,168,58,0.55); }
+.shake { animation: shake 0.38s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); }
+  55% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
